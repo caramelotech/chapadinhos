@@ -52,7 +52,9 @@ Abra http://localhost:3000.
 ```
 chapadinhos/
 ├── src/
-│   ├── app/               - Páginas (Next.js App Router)
+│   ├── app/               - Páginas (Next.js App Router), estilos e tokens
+│   │   ├── (public)/      - Início, login e cadastro
+│   │   └── (app)/         - Telas de quem entrou, com menu e barra inferior
 │   ├── components/        - Componentes React reutilizáveis
 │   ├── lib/
 │   │   ├── supabase/      - Clientes Supabase (browser, server, middleware)
@@ -91,47 +93,47 @@ A migração `001_auth_tables.sql` cria:
 
 ## Design system
 
-O visual se chama **Kinetic Brutalism**: alto contraste, títulos grandes e camadas de tom no lugar de bordas.
+O Chapadinhos é da família de projetos da Caramelo Tech: base neutra, IBM Plex e a cor **Telha** como destaque. As regras de uso estão no [manual de marca](https://github.com/caramelotech/.github/tree/main/brand), seção "Família de projetos". O tema claro ou escuro acompanha o sistema, até a pessoa trocar no botão de sol ou lua. A escolha fica salva no navegador.
 
-### Paleta de cores
+### Onde ficam os tokens
 
-| Token               | Valor     | Uso                                 |
-| ------------------- | --------- | ----------------------------------- |
-| `surface`           | `#121416` | Fundo base (nível 0)                |
-| `surface-low`       | `#1a1c1e` | Seções e header/sidebar (nível 1)   |
-| `surface-container` | `#1e2022` | Cards e painéis (nível 2)           |
-| `surface-high`      | `#282a2c` | Estado interativo/ativo (nível 3)   |
-| `surface-lowest`    | `#0e1012` | Fundo de inputs                     |
-| `primary-lime`      | `#caf300` | Cor de destaque. Use pouco          |
-| `on-primary`        | `#121416` | Texto sobre fundo `primary-lime`    |
-| `on-surface`        | `#e8eaed` | Texto principal                     |
-| `on-surface-muted`  | `#9aa0a6` | Texto secundário, labels, metadados |
+| Arquivo                   | O que tem                                                                              |
+| ------------------------- | -------------------------------------------------------------------------------------- |
+| `src/app/tokens.css`      | Tokens da marca (`--ct-*`). Cópia do manual, não edite aqui                            |
+| `src/app/familia.css`     | Base neutra e destaque de cada projeto. Cópia do manual, não edite aqui                |
+| `src/app/globals.css`     | Tokens da interface (`--ui-*`), derivados dos da marca, e as classes de componente     |
+| `tailwind.config.ts`      | Nomes usados nas telas. Cores, tamanhos e cantos fora dessa lista não existem          |
 
-**Regra "sem bordas":** separe o conteúdo pela cor de fundo. Não use bordas de 1px para dividir seções.
+O `data-projeto="chapadinhos"` no `<html>` liga a cor Telha.
 
-### Tipografia
+### Logo
 
-- **Display e títulos:** Space Grotesk (`font-display`)
-- **Corpo e labels:** Inter (`font-body`)
+O símbolo é uma chapada, o morro de topo reto, em três alturas como um pódio. O desenho fica em `src/components/LogoMark.tsx`. A versão para tamanhos pequenos, com vãos mais largos, fica em `src/app/icon.svg`. Os arquivos para divulgação e as regras de uso estão em [brand/](brand/README.md).
 
-Escala de tamanhos: `xs` · `sm` · `base` · `h6`→`h1` · `display-sm` · `display-md` · `display-lg` (3.5rem)
+### Cores
 
-### Componentes
+| Classe           | Token                   | Uso                                              |
+| ---------------- | ----------------------- | ------------------------------------------------ |
+| `bg`             | `--ct-fundo`            | Fundo da página e dos campos                     |
+| `surface`        | `--ct-superficie`       | Cartões, modal e barra inferior                  |
+| `surface-hover`  | `--ui-superficie-hover` | Hover de itens neutros                           |
+| `ink`, `muted`   | `--ct-texto`, `--ct-texto-suave` | Texto principal e de apoio              |
+| `line`, `field`  | `--ct-linha`, `--ct-borda-campo` | Divisória e borda de cartão, borda de campo |
+| `accent`         | `--ct-acao`             | Pinta área: botão principal e dia concluído      |
+| `accent-hover`   | `--ui-acao-hover`       | Hover do botão principal                         |
+| `on-accent`      | `--ct-sobre-acao`       | Texto sobre `accent`                             |
+| `accent-soft`    | `--ct-destaque-suave`   | Fundo de etiqueta e de item selecionado          |
+| `link`           | `--ct-link`             | Texto, ícone e contorno de foco na cor do projeto |
+| `danger`, `danger-soft` | `--ct-erro`, `--ui-erro-suave` | Erro, sempre com texto             |
 
-**Button** - três variantes:
+### Tipografia, cantos e classes
 
-- `primary` - fundo `primary-lime`, texto escuro
-- `secondary` - ghost com contorno suave em lime (20% opacidade)
-- `tertiary` - texto puro, sublinhado apenas no hover
+- **Tamanhos:** `xs`, `sm`, `base`, `lg`, `title-sm`, `title` e `title-lg`
+- **Cantos:** `rounded-sm` em etiquetas, `rounded-md` em botões e campos, `rounded-lg` em cartões
+- **Classes prontas:** `btn` com `btn-primary` ou `btn-outline`, `btn-icon`, `link`, `card`, `tag`, `tag-accent` e `field`
+- **Ícones:** [Lucide](https://lucide.dev). Emoji aparece só nas reações do feed
 
-**Input** - fundo `surface-lowest`, sem borda; focus acende um glow lime (inset box-shadow) em vez de trocar cor de borda.
-
-**Utilitários CSS** (em `globals.css`):
-
-- `.glass` - glassmorphism: `bg` 60% opacidade + `backdrop-blur: 20px`
-- `.ghost-border` / `.ghost-border-hover` - contorno lime para botões secundários
-- `.ambient-glow` - halo verde suave para elementos flutuantes
-- `.input-focus` - glow de foco no input
+Use um `btn-primary` por tela. As outras ações usam `btn-outline`.
 
 ## Como contribuir
 
