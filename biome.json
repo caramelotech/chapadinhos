@@ -7,7 +7,13 @@
 	},
 	"files": {
 		"ignoreUnknown": true,
-		"ignore": [".next", "node_modules", "public"]
+		"ignore": [
+			".next",
+			"node_modules",
+			"public",
+			"src/app/tokens.css",
+			"src/app/familia.css"
+		]
 	},
 	"formatter": {
 		"enabled": true,
