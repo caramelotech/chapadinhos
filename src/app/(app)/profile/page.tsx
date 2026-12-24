@@ -2,11 +2,14 @@
 
 import ActivityIcon from "@/components/ActivityIcon";
 import Avatar from "@/components/Avatar";
+import FormError from "@/components/FormError";
 import Stat from "@/components/Stat";
 import { CURRENT_USER } from "@/data/mock";
 import { weeks } from "@/helpers/labels";
+import { createClient } from "@/lib/supabase/client";
 import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 const RECENT_ACTIVITIES = [
 	{ type: "Funcional", duration: 50, date: "26/04" },
@@ -18,8 +21,21 @@ const RECENT_ACTIVITIES = [
 export default function Page() {
 	const router = useRouter();
 
+	const [error, setError] = useState(false);
+	const [loading, setLoading] = useState(false);
+
 	const handleLogout = async () => {
+		setError(false);
+		setLoading(true);
+		// "local" encerra só este aparelho; o padrão do Supabase encerra todos
+		const { error } = await createClient().auth.signOut({ scope: "local" });
+		if (error) {
+			setError(true);
+			setLoading(false);
+			return;
+		}
 		router.push("/");
+		router.refresh();
 	};
 
 	return (
@@ -59,14 +75,22 @@ export default function Page() {
 				</ul>
 			</section>
 
-			<button
-				type="button"
-				onClick={handleLogout}
-				className="btn btn-outline mt-10"
-			>
-				<LogOut size={18} aria-hidden="true" />
-				Sair da conta
-			</button>
+			<div className="mt-10">
+				{error && (
+					<FormError>
+						Não deu para sair da conta. Confira sua conexão e tente de novo.
+					</FormError>
+				)}
+				<button
+					type="button"
+					onClick={handleLogout}
+					className="btn btn-outline"
+					disabled={loading}
+				>
+					<LogOut size={18} aria-hidden="true" />
+					{loading ? "Saindo..." : "Sair da conta"}
+				</button>
+			</div>
 		</div>
 	);
 }
