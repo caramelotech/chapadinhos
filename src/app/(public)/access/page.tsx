@@ -1,7 +1,7 @@
 "use client";
 
 import AccessLayout from "@/components/AccessLayout";
-import Button from "@/components/Button";
+import FormError from "@/components/FormError";
 import Input from "@/components/Input";
 import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
@@ -34,8 +34,8 @@ export default function Page() {
 
 	return (
 		<AccessLayout
-			title="Bem-vindo de volta"
-			subtitle="Acesse seu feed de desafios fitness"
+			title="Entre na sua conta"
+			subtitle="Veja seus desafios e o feed do grupo."
 		>
 			<form
 				onSubmit={(e) => {
@@ -65,35 +65,25 @@ export default function Page() {
 					autoComplete="current-password"
 					required
 				/>
-				{error && (
-					<p className="mb-4 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-400">
-						{error}
-					</p>
-				)}
+				{error && <FormError>{error}</FormError>}
 				<div className="mb-5 flex justify-end">
-					<Link
-						href="/"
-						className="text-sm text-on-surface-muted transition-colors hover:text-primary-lime"
-					>
+					<Link href="/" className="link text-sm">
 						Esqueceu a senha?
 					</Link>
 				</div>
-				<Button
-					text={loading ? "Entrando..." : "Entrar"}
+				<button
 					type="submit"
-					variant="primary"
+					className="btn btn-primary w-full"
 					disabled={loading}
-				/>
-				<div className="mt-5 text-center">
-					<span className="text-sm text-on-surface-muted">Não tem conta? </span>
-					<button
-						type="button"
-						onClick={() => router.push("/access/signup")}
-						className="font-display text-sm font-semibold text-primary-lime transition-all hover:brightness-110"
-					>
+				>
+					{loading ? "Entrando..." : "Entrar"}
+				</button>
+				<p className="mt-6 text-center text-sm text-muted">
+					Não tem conta?{" "}
+					<Link href="/access/signup" className="link">
 						Criar conta
-					</button>
-				</div>
+					</Link>
+				</p>
 			</form>
 		</AccessLayout>
 	);

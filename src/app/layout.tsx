@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import MainLayout from "@/components/MainLayout";
 import { ReactQueryProvider } from "@/lib/query-client";
 
-const spaceGrotesk = Space_Grotesk({
+const plexSans = IBM_Plex_Sans({
 	subsets: ["latin"],
-	variable: "--font-space-grotesk",
+	weight: ["400", "600", "700"],
+	variable: "--font-plex-sans",
 });
 
-const inter = Inter({
+const plexMono = IBM_Plex_Mono({
 	subsets: ["latin"],
-	variable: "--font-inter",
+	weight: ["400", "500"],
+	variable: "--font-plex-mono",
 });
+
+// Roda antes da primeira pintura para a página não piscar no tema errado
+const THEME_SCRIPT = `try{var t=localStorage.getItem("ct-tema");if(t==="claro"||t==="escuro")document.documentElement.dataset.tema=t}catch{}`;
 
 export const metadata: Metadata = {
 	title: "Chapadinhos",
@@ -26,12 +29,18 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="pt-BR">
-			<body className={`${spaceGrotesk.variable} ${inter.variable} font-body`}>
-				<ReactQueryProvider>
-					<Header />
-					<MainLayout>{children}</MainLayout>
-				</ReactQueryProvider>
+		<html
+			lang="pt-BR"
+			data-projeto="chapadinhos"
+			suppressHydrationWarning
+			className={`${plexSans.variable} ${plexMono.variable}`}
+		>
+			<head>
+				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: texto fixo, sem dado externo */}
+				<script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+			</head>
+			<body>
+				<ReactQueryProvider>{children}</ReactQueryProvider>
 			</body>
 		</html>
 	);

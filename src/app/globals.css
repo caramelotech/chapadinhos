@@ -1,69 +1,129 @@
+@import "./tokens.css";
+@import "./familia.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Tokens da interface: o que o manual não define, sempre derivado dos --ct-*.
+   As classes do Tailwind (tailwind.config.ts) apontam para os dois grupos. */
 :root {
-	/* Surface Hierarchy - Level 0 to 3 */
-	--surface: #121416;
-	--surface-lowest: #0e1012;
-	--surface-low: #1a1c1e;
-	--surface-container: #1e2022;
-	--surface-high: #282a2c;
-	--surface-highest: #2e3032;
+	--ui-acao-hover: color-mix(in oklab, var(--ct-acao) 88%, var(--ct-texto));
+	--ui-superficie-hover: color-mix(
+		in oklab,
+		var(--ct-superficie) 95%,
+		var(--ct-texto)
+	);
+	--ui-erro-suave: color-mix(in oklab, var(--ct-erro) 10%, var(--ct-superficie));
+	--ui-cortina: rgb(24 24 23 / 0.6);
+	--ui-sombra: 0 16px 40px rgb(24 24 23 / 0.24);
+	--ui-duracao: 150ms;
+	--ui-menu: 248px;
 
-	/* Primary */
-	--primary-lime: #caf300;
-	--on-primary: #121416;
-
-	/* Text */
-	--on-surface: #e8eaed;
-	--on-surface-muted: #9aa0a6;
-
-	/* Outline */
-	--outline-variant: rgba(255, 255, 255, 0.15);
+	/* next/font gera nomes próprios: aqui eles entram na frente da pilha do manual */
+	--ct-fonte: var(--font-plex-sans), system-ui, -apple-system, "Segoe UI",
+		sans-serif;
+	--ct-fonte-mono: var(--font-plex-mono), ui-monospace, Consolas, monospace;
 }
 
-body {
-	background: var(--surface);
-	color: var(--on-surface);
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
-}
+@layer base {
+	html {
+		accent-color: var(--ct-acao);
+	}
 
-@layer utilities {
-	.text-balance {
+	html:has(dialog[open]) {
+		overflow: hidden;
+	}
+
+	body {
+		@apply bg-bg font-sans text-base text-ink antialiased;
+	}
+
+	h1,
+	h2,
+	h3 {
+		@apply font-bold;
 		text-wrap: balance;
 	}
 
-	/* Glassmorphism - for FABs and navigation overlays */
-	.glass {
-		background: rgba(40, 42, 44, 0.6);
-		backdrop-filter: blur(20px);
-		-webkit-backdrop-filter: blur(20px);
+	p {
+		text-wrap: pretty;
 	}
 
-	/* Ghost border - secondary button / outline hint */
-	.ghost-border {
-		box-shadow: inset 0 0 0 1px rgba(202, 243, 0, 0.2);
+	:focus-visible {
+		outline: 3px solid var(--ct-link);
+		outline-offset: 2px;
 	}
 
-	.ghost-border-hover:hover {
-		box-shadow: inset 0 0 0 1px rgba(202, 243, 0, 0.5);
+	::selection {
+		background: var(--ct-destaque-suave);
+		color: var(--ct-texto);
 	}
 
-	/* Ambient glow - floating elements */
-	.ambient-glow {
-		box-shadow: 0 0 32px rgba(176, 213, 0, 0.08);
+	/* mesma especificidade do reset do Tailwind */
+	input::placeholder,
+	textarea::placeholder {
+		color: var(--ct-texto-suave);
+		opacity: 1;
 	}
 
-	/* Input glow - focus state replaces border */
-	.input-focus:focus {
-		box-shadow: inset 0 0 0 1px rgba(202, 243, 0, 0.35);
-		outline: none;
+	dialog::backdrop {
+		background: var(--ui-cortina);
 	}
 
-	/* Safe area inset for bottom nav on notched phones */
-	.pb-safe {
-		padding-bottom: env(safe-area-inset-bottom, 0px);
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		::before,
+		::after {
+			transition-duration: 0s !important;
+			animation-duration: 0s !important;
+		}
+	}
+}
+
+@layer components {
+	.btn {
+		@apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border-2 border-transparent px-4 text-center font-semibold leading-tight transition-colors active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+	}
+
+	.btn-primary {
+		@apply bg-accent text-on-accent enabled:hover:bg-accent-hover;
+	}
+
+	/* enabled: não vale para <a> */
+	a.btn-primary:hover {
+		@apply bg-accent-hover;
+	}
+
+	.btn-outline {
+		@apply border-field text-ink hover:bg-surface-hover;
+	}
+
+	.btn-icon {
+		@apply grid h-11 w-11 flex-shrink-0 place-items-center rounded-md text-muted transition-colors hover:bg-surface-hover hover:text-ink;
+	}
+
+	.link {
+		@apply font-semibold text-link underline-offset-4 hover:underline;
+	}
+
+	.card {
+		@apply rounded-lg border border-line bg-surface;
+	}
+
+	.tag {
+		@apply inline-flex items-center rounded-sm border border-line px-2 py-1 font-mono text-xs font-medium leading-none text-muted;
+	}
+
+	.tag-accent {
+		@apply border-transparent bg-accent-soft text-link;
+	}
+
+	.field {
+		@apply min-h-11 w-full rounded-md border border-field bg-bg px-3 text-base text-ink;
+	}
+
+	.field[aria-invalid="true"] {
+		@apply border-2 border-danger;
 	}
 }

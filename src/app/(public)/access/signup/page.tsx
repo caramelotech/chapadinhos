@@ -1,9 +1,10 @@
 "use client";
 
 import AccessLayout from "@/components/AccessLayout";
-import Button from "@/components/Button";
+import FormError from "@/components/FormError";
 import Input from "@/components/Input";
 import { createClient } from "@/lib/supabase/client";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -38,7 +39,7 @@ export default function Page() {
 	return (
 		<AccessLayout
 			title="Criar conta"
-			subtitle="Comece seus desafios fitness hoje"
+			subtitle="Registre atividades e desafie seus amigos."
 		>
 			<form
 				onSubmit={(e) => {
@@ -79,27 +80,20 @@ export default function Page() {
 					autoComplete="new-password"
 					required
 				/>
-				{error && (
-					<p className="mb-4 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-400">
-						{error}
-					</p>
-				)}
-				<Button
-					text={loading ? "Criando conta..." : "Criar conta"}
+				{error && <FormError>{error}</FormError>}
+				<button
 					type="submit"
-					variant="primary"
+					className="btn btn-primary w-full"
 					disabled={loading}
-				/>
-				<div className="mt-5 text-center">
-					<span className="text-sm text-on-surface-muted">Já tem conta? </span>
-					<button
-						type="button"
-						onClick={() => router.push("/access")}
-						className="font-display text-sm font-semibold text-primary-lime transition-all hover:brightness-110"
-					>
+				>
+					{loading ? "Criando conta..." : "Criar conta"}
+				</button>
+				<p className="mt-6 text-center text-sm text-muted">
+					Já tem conta?{" "}
+					<Link href="/access" className="link">
 						Fazer login
-					</button>
-				</div>
+					</Link>
+				</p>
 			</form>
 		</AccessLayout>
 	);

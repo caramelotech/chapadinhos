@@ -32,12 +32,9 @@ const Input = ({
 	required,
 }: InputProps) => {
 	return (
-		<div className={clsx("mb-4 flex flex-col gap-1.5", className)}>
+		<div className={clsx("mb-4 flex flex-col gap-2", className)}>
 			{label && (
-				<label
-					htmlFor={id}
-					className="font-display text-xs font-semibold uppercase tracking-widest text-on-surface-muted"
-				>
+				<label htmlFor={id} className="font-semibold">
 					{label}
 				</label>
 			)}
@@ -50,15 +47,15 @@ const Input = ({
 				onChange={onChange}
 				autoComplete={autoComplete}
 				required={required}
-				className={clsx(
-					"w-full rounded-xl bg-surface-lowest px-4 py-3 text-base text-on-surface",
-					"placeholder:text-on-surface-muted/50",
-					"transition-all duration-200",
-					"input-focus",
-					error && "shadow-[inset_0_0_0_1px_rgba(239,68,68,0.5)]"
-				)}
+				aria-invalid={error ? true : undefined}
+				aria-describedby={error ? `${id}-error` : undefined}
+				className="field"
 			/>
-			{error && <span className="text-xs text-red-400">{error}</span>}
+			{error && (
+				<p id={`${id}-error`} className="text-sm text-danger">
+					{error}
+				</p>
+			)}
 		</div>
 	);
 };

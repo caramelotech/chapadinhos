@@ -10,11 +10,9 @@ export default function AccessLayout({
 	children,
 }: AccessLayoutProps) {
 	return (
-		<div>
-			<h1 className="font-display text-display-sm font-bold tracking-tight text-on-surface">
-				{title}
-			</h1>
-			<p className="mb-8 mt-2 text-base text-on-surface-muted">{subtitle}</p>
+		<div className="card mx-auto w-full max-w-[440px] p-6 md:p-8">
+			<h1 className="text-title-sm">{title}</h1>
+			<p className="mb-6 mt-1 text-muted">{subtitle}</p>
 			{children}
 		</div>
 	);

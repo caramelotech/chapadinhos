@@ -183,17 +183,3 @@ export const ACTIVITY_TYPES = [
 	"Esportes Coletivos",
 	"Outro",
 ];
-
-export const ACTIVITY_ICONS: Record<string, string> = {
-	Musculação: "🏋️",
-	Corrida: "🏃",
-	Caminhada: "🚶",
-	Ciclismo: "🚴",
-	Natação: "🏊",
-	Pilates: "🧘",
-	Yoga: "🧘",
-	Funcional: "⚡",
-	"Artes Marciais": "🥋",
-	"Esportes Coletivos": "⚽",
-	Outro: "💪",
-};
